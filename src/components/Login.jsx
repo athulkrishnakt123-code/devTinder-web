@@ -1,7 +1,43 @@
+import axios from "axios";
+import { useState } from "react"
 
 const Login = () => {
+
+  const [ email, setEmail ] = useState("athul@gmail.com");
+  const [ password, setPassword ] = useState("Athul@123");
+
+  const handleLogin = async () => {
+    try{
+      const res = await axios.post("http://localhost:3000/login",
+        {
+          email,
+          password
+        },
+        { withCredentials : true }
+      )
+
+      console.log(res?.data);
+
+    }catch(err){
+      console.error(err)
+    }
+  }
   return (
-    <div>Login</div>
+    <div className="flex justify-center py-15">
+        <div className="card card-border bg-base-300 w-96">
+          <div className="card-body">
+            <h2 className="card-title flex justify-center">Login</h2>
+            <p>Email :</p>
+            <input type="text" value={email} className="input my-2" onChange={ (e) => setEmail(e.target.value) }/>
+            <p className="">Password :</p>
+            <input type="text" value={password} className="input my-1" onChange={ (e) => setPassword(e.target.value) } />
+            <div className="flex justify-center">
+              <button className="btn btn-primary " onClick={ handleLogin } > Login </button>
+            </div>
+          </div>
+        </div>
+    </div>
+
   )
 }
 
