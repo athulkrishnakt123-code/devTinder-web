@@ -1,14 +1,18 @@
 import axios from "axios";
 import { useState } from "react"
+import { useDispatch } from "react-redux";
+import { addUser } from "../utils/userSlice";
+import BASE_URL from "../utils/constant";
 
 const Login = () => {
 
   const [ email, setEmail ] = useState("athul@gmail.com");
   const [ password, setPassword ] = useState("Athul@123");
+  const dispatch = useDispatch();
 
   const handleLogin = async () => {
     try{
-      const res = await axios.post("http://localhost:3000/login",
+      const res = await axios.post( BASE_URL + "login",
         {
           email,
           password
@@ -17,6 +21,7 @@ const Login = () => {
       )
 
       console.log(res?.data);
+      dispatch(addUser(res?.data));
 
     }catch(err){
       console.error(err)
