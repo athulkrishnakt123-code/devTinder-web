@@ -3,9 +3,11 @@ import { useState } from "react"
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
 import BASE_URL from "../utils/constant";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
 
+  const navigate = useNavigate();
   const [ email, setEmail ] = useState("athul@gmail.com");
   const [ password, setPassword ] = useState("Athul@123");
   const dispatch = useDispatch();
@@ -19,9 +21,8 @@ const Login = () => {
         },
         { withCredentials : true }
       )
-
-      console.log(res?.data);
       dispatch(addUser(res?.data));
+      return navigate("/feed");
 
     }catch(err){
       console.error(err)
