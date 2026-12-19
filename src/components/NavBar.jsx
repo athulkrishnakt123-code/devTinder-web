@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { Link, useNavigate } from "react-router-dom"
 import BASE_URL from "../utils/constant"
 import { removeUser } from "../utils/userSlice"
+import { removeUserFromFeed } from "../utils/feedSlice"
 
 const NavBar = () => {
 
@@ -18,6 +19,7 @@ const NavBar = () => {
     )
 
     dispatch(removeUser())
+    dispatch(removeUserFromFeed())
     return navigate("/login")
     
   }

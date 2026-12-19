@@ -1,8 +1,38 @@
-import React from 'react'
+import axios from "axios";
+import UserCard from "./UserCard";
+import BASE_URL from "../utils/constant"
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { addFeed } from "../utils/feedSlice";
 
 const Feed = () => {
+  
+  const feed = useSelector(store => store.feed)
+  const dispatch = useDispatch()
+  const fetchFeed = async() => {
+    try{
+      if(feed) return
+      const res = await axios.get(
+        BASE_URL + "user/feed",
+        { withCredentials : true }
+      )
+      dispatch(addFeed(res?.data?.data))
+      
+    }catch(err){
+      console.error(err);
+    }
+  }
+
+  useEffect(() => {
+    fetchFeed()
+  },[]);
+
   return (
-    <div>Feed</div>
+    
+    feed && 
+    <div>
+      <UserCard user = { feed[0] } />
+    </div>
   )
 }
 

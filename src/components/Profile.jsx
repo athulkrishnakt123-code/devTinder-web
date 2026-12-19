@@ -1,8 +1,10 @@
-
+import ProfileCard from "./ProfileCard"
 
 const Profile = () => {
   return (
-    <div>Profile</div>
+    <div>
+      <ProfileCard/>
+    </div>
   )
 }
 

@@ -1,12 +1,12 @@
 import axios from "axios";
 import { useState } from "react"
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { addUser } from "../utils/userSlice";
 import BASE_URL from "../utils/constant";
 import { useNavigate } from "react-router-dom";
 
 const Login = () => {
-
+  
   const navigate = useNavigate();
   const [ email, setEmail ] = useState("athul@gmail.com");
   const [ password, setPassword ] = useState("Athul@123");
@@ -29,6 +29,7 @@ const Login = () => {
       if(err.status === 404) setError("Invalid Credentials")
     }
   }
+  
   return (
     <div className="flex justify-center py-15">
         <div className="card card-border bg-base-300 w-96">
