@@ -10,6 +10,7 @@ const Login = () => {
   const navigate = useNavigate();
   const [ email, setEmail ] = useState("athul@gmail.com");
   const [ password, setPassword ] = useState("Athul@123");
+  const [ error, setError ] = useState("")
   const dispatch = useDispatch();
 
   const handleLogin = async () => {
@@ -25,7 +26,7 @@ const Login = () => {
       return navigate("/feed");
 
     }catch(err){
-      console.error(err)
+      if(err.status === 404) setError("Invalid Credentials")
     }
   }
   return (
@@ -37,6 +38,7 @@ const Login = () => {
             <input type="text" value={email} className="input my-2" onChange={ (e) => setEmail(e.target.value) }/>
             <p className="">Password :</p>
             <input type="text" value={password} className="input my-1" onChange={ (e) => setPassword(e.target.value) } />
+            <p className = "text-red-600">{ error }</p>
             <div className="flex justify-center">
               <button className="btn btn-primary " onClick={ handleLogin } > Login </button>
             </div>
