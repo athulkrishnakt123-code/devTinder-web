@@ -1,9 +1,11 @@
+import { useSelector } from "react-redux"
 import ProfileCard from "./ProfileCard"
 
 const Profile = () => {
+  const user = useSelector(store => store.user)
   return (
     <div>
-      <ProfileCard/>
+      <ProfileCard user = {user}/>
     </div>
   )
 }
