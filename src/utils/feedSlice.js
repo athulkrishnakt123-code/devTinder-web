@@ -8,7 +8,8 @@ const feedSlice = createSlice({
             return action.payload
         },
         removeUserFromFeed : (state, action) => {
-            return ""
+            const newArray = state.filter((user) => user._id !== action.payload)
+            return newArray
         }
     }
 });

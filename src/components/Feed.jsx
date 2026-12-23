@@ -26,7 +26,9 @@ const Feed = () => {
   useEffect(() => {
     fetchFeed()
   },[]);
-
+  
+  if(!feed) return
+  if(feed.length <= 0) return <p className="flex justify-center my-10"> No User Found </p>
   return (
     
     feed && 
