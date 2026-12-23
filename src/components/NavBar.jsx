@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom"
 import BASE_URL from "../utils/constant"
 import { removeUser } from "../utils/userSlice"
 import { removeUserFromFeed } from "../utils/feedSlice"
+import { removeConnections } from "../utils/connectionSlice"
 
 const NavBar = () => {
 
@@ -20,6 +21,8 @@ const NavBar = () => {
 
     dispatch(removeUser())
     dispatch(removeUserFromFeed())
+    dispatch(removeConnections())
+
     return navigate("/login")
     
   }
@@ -48,7 +51,8 @@ const NavBar = () => {
                             <span className="badge">New</span>
                         </Link>
                         </li>
-                        <li><a>Settings</a></li>
+                        <li><Link to = "/connections">Connections</Link></li>
+                        <li><Link to = "/requests">Requests</Link></li>
                         <li><a onClick = { handleLogout } >Logout</a></li>
                     </ul>
                 </div>
